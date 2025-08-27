@@ -1,49 +1,32 @@
 ﻿using System;
 class CPF
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        Console.WriteLine("insira seu cpf:");
+        Console.WriteLine("Insira seu CPF:");
         string cpf = Console.ReadLine();
-        int[] digito = new int[cpf.Length];
+
+        int[] digitos = new int[cpf.Length];
         for (int i = 0; i < cpf.Length; i++)
-        {
-            digito[i] = int.Parse(cpf[i].ToString());
-        }
-        Console.WriteLine("{0}",Calculo1D(digito));
+            digitos[i] = int.Parse(cpf[i].ToString());
+
+        Console.WriteLine(ValidarCPF(digitos));
     }
-    static string Calculo1D(int[] digito)
+
+    static string ValidarCPF(int[] d)
     {
-        int somav1 = 0, m;
-        for (int a = 0, i = 10; a < 9; a++, i--)
-        {
-            m = digito[a] * i;
-            somav1 += m;
-        }
-        if ((somav1 * 10) % 11 == digito[9])
-        {
-           return Calculo2D(digito) ;
-        }
-        else
-        {
-            return "CPF INVALIDO";
-        }
+        if (CalcularDigito(d, 9, 10) != d[9]) return "CPF INVALIDO";
+        if (CalcularDigito(d, 10, 11) != d[10]) return "CPF INVALIDO";
+        return "CPF VALIDO";
     }
-    static string Calculo2D(int[] digito)
+
+    static int CalcularDigito(int[] d, int len, int mult)
     {
-        int somav1 = 0, m;
-        for (int a = 0, i = 11; a < 10; a++, i--)
+        int soma = 0;
+        for (int i = 0; i < len; i++)
         {
-            m = digito[a] * i;
-            somav1 += m;
+            soma = d[i] * (mult - i++);
         }
-        if ((somav1 * 10) % 11 == digito[10])
-        {
-            return "CPF VALIDO";
-        }
-        else
-        {
-            return "CPF INVALIDO";
-        }
+        return soma * 10 % 11;
     }
 }
